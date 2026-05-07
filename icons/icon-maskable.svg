@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Solid background (maskable — safe zone is center 80%) -->
+  <rect width="512" height="512" fill="#0b0d18"/>
+  <rect width="512" height="512" fill="url(#mg)"/>
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c5cfc" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0b0d18" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Content within safe zone (center 80% = ~51px inset each side) -->
+  <rect x="100" y="320" width="60" height="110" rx="8" fill="#f5a623" opacity="0.7"/>
+  <rect x="180" y="265" width="60" height="165" rx="8" fill="#f5a623" opacity="0.85"/>
+  <rect x="260" y="200" width="60" height="230" rx="8" fill="#f5a623"/>
+  <rect x="340" y="140" width="60" height="290" rx="8" fill="#7c5cfc"/>
+
+  <polyline points="130,310 210,255 290,190 370,130"
+            fill="none" stroke="#fff" stroke-width="10"
+            stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+
+  <text x="256" y="105"
+        font-family="Arial Black, Arial, sans-serif"
+        font-weight="900"
+        font-size="68"
+        fill="#ffffff"
+        text-anchor="middle">SE</text>
+</svg>

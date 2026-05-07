@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background with rounded corners -->
+  <rect width="512" height="512" rx="96" fill="#0b0d18"/>
+
+  <!-- Subtle gradient overlay -->
+  <rect width="512" height="512" rx="96" fill="url(#grad)"/>
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c5cfc" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0b0d18" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bar chart (growing bars = revenue growth) -->
+  <rect x="80"  y="330" width="72" height="120" rx="10" fill="#f5a623" opacity="0.7"/>
+  <rect x="172" y="270" width="72" height="180" rx="10" fill="#f5a623" opacity="0.85"/>
+  <rect x="264" y="200" width="72" height="250" rx="10" fill="#f5a623"/>
+  <rect x="356" y="130" width="72" height="320" rx="10" fill="#7c5cfc"/>
+
+  <!-- Trend line -->
+  <polyline points="116,320 208,258 300,188 392,118"
+            fill="none" stroke="#ffffff" stroke-width="12"
+            stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+
+  <!-- Trend arrow head -->
+  <circle cx="392" cy="118" r="16" fill="#ffffff" opacity="0.9"/>
+
+  <!-- "SE" wordmark at top -->
+  <text x="256" y="95"
+        font-family="Arial Black, Arial, sans-serif"
+        font-weight="900"
+        font-size="72"
+        fill="#ffffff"
+        text-anchor="middle"
+        letter-spacing="-2">SE</text>
+</svg>

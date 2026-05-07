@@ -1,0 +1,44 @@
+{
+  "name": "SummitEdge Revenue Manager",
+  "short_name": "SE Revenue",
+  "description": "Professional agent commission & revenue calculator for SummitEdge Global",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f2f9",
+  "theme_color": "#f0f2f9",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View revenue summary",
+      "url": "/?tab=dashboard",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Add Agent",
+      "short_name": "Add Agent",
+      "description": "Add a new agent",
+      "url": "/?tab=agents",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any" }]
+    }
+  ],
+  "screenshots": []
+}

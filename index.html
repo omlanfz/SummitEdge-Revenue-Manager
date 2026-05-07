@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>SummitEdge Revenue Manager</title>
+  <meta name="description" content="Professional commission and revenue calculator for SummitEdge Global — track agent commissions, shareholder splits, and weekly/monthly profits." />
+  <meta name="theme-color" content="#f0f2f9" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Apple PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SE Revenue" />
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dzpwky84t/image/upload/v1777938105/Summit_Logo_fjbbfw.png" />
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/png" href="https://res.cloudinary.com/dzpwky84t/image/upload/v1777938105/Summit_Logo_fjbbfw.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dzpwky84t/image/upload/w_32,h_32,c_fit/v1777938105/Summit_Logo_fjbbfw.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dzpwky84t/image/upload/w_192,h_192,c_fit/v1777938105/Summit_Logo_fjbbfw.png?v=2" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SummitEdge Revenue Manager" />
+  <meta property="og:description" content="Professional agent commission & revenue calculator" />
+  <meta property="og:image" content="https://res.cloudinary.com/dzpwky84t/image/upload/v1777938952/SummitEdgeGlobal_Logo_g6kybn.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+<div id="app">
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════════════════════════ -->
+  <header id="header">
+    <div class="header-logo">
+      <div class="logo-icon">SE</div>
+      <div class="logo-text">
+        <span class="logo-name">SummitEdge</span>
+        <span class="logo-sub">Revenue Manager</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="rate-badge" class="rate-badge" title="Click to configure exchange rate">
+        1 USD = ৳110.00
+      </button>
+      <button id="theme-btn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+        <!-- icon injected by JS -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════════════════════ -->
+  <main id="main">
+
+    <!-- ─── DASHBOARD ─────────────────────────────────────── -->
+    <section id="section-dashboard" class="tab-section active">
+
+      <div class="summary-grid mb-14">
+        <!-- Revenue -->
+        <div class="summary-card sc-blue">
+          <div class="sc-label">Weekly Revenue</div>
+          <div class="sc-value" id="dash-revenue">$0.00</div>
+          <div class="sc-sub">From Hamza (USD)</div>
+          <div class="sc-icon">💰</div>
+        </div>
+
+        <!-- Payout -->
+        <div class="summary-card sc-gold">
+          <div class="sc-label">Agent Payouts</div>
+          <div class="sc-value" id="dash-payout-usd">$0.00</div>
+          <div class="sc-sub" id="dash-payout-bdt">৳0</div>
+          <div class="sc-icon">💸</div>
+        </div>
+
+        <!-- Net Profit -->
+        <div class="summary-card sc-green" id="dash-profit-card">
+          <div class="sc-label">Weekly Profit</div>
+          <div class="sc-value" id="dash-profit-w">$0.00</div>
+          <div class="sc-sub" id="dash-profit-m">Monthly: $0.00</div>
+          <div class="sc-icon">📈</div>
+        </div>
+
+        <!-- Agents -->
+        <div class="summary-card sc-purple">
+          <div class="sc-label">Active Agents</div>
+          <div class="sc-value" id="dash-agents-count">0</div>
+          <div class="sc-sub">Team roster</div>
+          <div class="sc-icon">👥</div>
+        </div>
+      </div>
+
+      <!-- Shareholder Cards -->
+      <div class="shareholder-row mb-14">
+        <!-- Omlan -->
+        <div class="sh-card">
+          <div class="sh-card-header">
+            <div class="sh-avatar omlan">OM</div>
+            <div>
+              <div class="sh-name">Omlan</div>
+            </div>
+            <div class="sh-pct" id="dash-omlan-pct">35%</div>
+          </div>
+          <div class="sh-metric">
+            <div class="sh-metric-label">Weekly</div>
+            <div class="sh-metric-val omlan-val" id="dash-omlan-weekly">$0.00</div>
+            <div class="sh-metric-bdt" id="dash-omlan-bdt-w">৳0</div>
+          </div>
+          <div class="sh-metric">
+            <div class="sh-metric-label">Monthly</div>
+            <div class="sh-metric-val omlan-val" id="dash-omlan-monthly">$0.00</div>
+            <div class="sh-metric-bdt" id="dash-omlan-bdt-m">৳0</div>
+          </div>
+        </div>
+
+        <!-- Maliha -->
+        <div class="sh-card">
+          <div class="sh-card-header">
+            <div class="sh-avatar maliha">MA</div>
+            <div>
+              <div class="sh-name">Maliha</div>
+            </div>
+            <div class="sh-pct" id="dash-maliha-pct">65%</div>
+          </div>
+          <div class="sh-metric">
+            <div class="sh-metric-label">Weekly</div>
+            <div class="sh-metric-val maliha-val" id="dash-maliha-weekly">$0.00</div>
+            <div class="sh-metric-bdt" id="dash-maliha-bdt-w">৳0</div>
+          </div>
+          <div class="sh-metric">
+            <div class="sh-metric-label">Monthly</div>
+            <div class="sh-metric-val maliha-val" id="dash-maliha-monthly">$0.00</div>
+            <div class="sh-metric-bdt" id="dash-maliha-bdt-m">৳0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario Key -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Scenario Reference</div>
+        </div>
+        <div class="scenario-explainer">
+          <div class="scenario-row">
+            <div class="scenario-badge-sm sb-A">A</div>
+            <span><strong>Full Pay:</strong> Agent meets or exceeds shareholder target — Hamza pays full, agent paid full.</span>
+          </div>
+          <div class="scenario-row">
+            <div class="scenario-badge-sm sb-B">B</div>
+            <span><strong>Partial:</strong> Meets Hamza target but not shareholder target — Hamza pays full; agent gets reduced hourly + bonuses.</span>
+          </div>
+          <div class="scenario-row">
+            <div class="scenario-badge-sm sb-C">C</div>
+            <span><strong>Penalty:</strong> Fails both targets — Hamza pays reduced hourly; agent also gets reduced hourly + appointment bonuses.</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─── AGENTS ─────────────────────────────────────────── -->
+    <section id="section-agents" class="tab-section">
+
+      <div class="agents-header">
+        <h1 class="agents-title">Agents</h1>
+        <button class="btn btn-primary" id="add-agent-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+          Add Agent
+        </button>
+      </div>
+
+      <div id="agent-list">
+        <!-- Rendered by JS -->
+        <div class="empty-state">
+          <div class="empty-icon">👥</div>
+          <div class="empty-title">No agents yet</div>
+          <div class="empty-sub">Add your first agent to start calculating commissions</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─── SETTINGS ───────────────────────────────────────── -->
+    <section id="section-settings" class="tab-section">
+
+      <h1 class="page-title">Settings</h1>
+
+      <!-- Hamza Income Rates -->
+      <div class="settings-section">
+        <div class="card">
+          <div class="form-section-title">
+            <div class="section-icon">💼</div>
+            Client Income (Hamza → Shareholders)
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="setting-hamzaRateHour">Hourly Rate (USD)</label>
+              <input type="number" id="setting-hamzaRateHour" class="form-control" min="0" step="0.5" value="3" />
+              <div class="form-hint">USD Hamza pays per hour</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setting-hamzaRateAppointment">Appointment Bonus (USD)</label>
+              <input type="number" id="setting-hamzaRateAppointment" class="form-control" min="0" step="1" value="10" />
+              <div class="form-hint">USD per appointment completed</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="setting-hamzaTarget">Hamza's Min Target (appts/wk)</label>
+              <input type="number" id="setting-hamzaTarget" class="form-control" min="0" step="1" value="6" />
+              <div class="form-hint">Below this → Hamza applies penalty</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setting-hamzaPenaltyRate">Hamza Penalty Payout (%)</label>
+              <input type="number" id="setting-hamzaPenaltyRate" class="form-control" min="0" max="100" step="5" value="75" />
+              <div class="form-hint">% of hourly Hamza pays if target missed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Payment Defaults -->
+      <div class="settings-section">
+        <div class="card">
+          <div class="form-section-title">
+            <div class="section-icon">👤</div>
+            Agent Payment Defaults (Shareholders → Agents)
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="setting-defaultAgentRateHour">Hourly Rate (BDT)</label>
+              <input type="number" id="setting-defaultAgentRateHour" class="form-control" min="0" step="10" value="150" />
+              <div class="form-hint">BDT paid to agent per hour (default)</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setting-defaultAgentRateAppointment">Appointment Bonus (BDT)</label>
+              <input type="number" id="setting-defaultAgentRateAppointment" class="form-control" min="0" step="50" value="300" />
+              <div class="form-hint">BDT per appointment (default)</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="setting-shareholderTarget">Our Min Target (appts/wk)</label>
+              <input type="number" id="setting-shareholderTarget" class="form-control" min="0" step="1" value="8" />
+              <div class="form-hint">Below this → agent gets penalty pay</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setting-shareholderPenaltyRate">Agent Penalty Pay (%)</label>
+              <input type="number" id="setting-shareholderPenaltyRate" class="form-control" min="0" max="100" step="5" value="50" />
+              <div class="form-hint">% of hourly we pay agent if target missed</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="setting-workHoursPerWeek">Default Work Hours/Week</label>
+              <input type="number" id="setting-workHoursPerWeek" class="form-control" min="1" max="168" step="1" value="45" />
+              <div class="form-hint">Can be overridden per agent</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setting-monthlyWeeksMultiplier">Monthly Weeks Multiplier</label>
+              <input type="number" id="setting-monthlyWeeksMultiplier" class="form-control" min="1" max="6" step="0.1" value="4.33" />
+              <div class="form-hint">Weeks per month (4.33 = average)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shareholder Split -->
+      <div class="settings-section">
+        <div class="card">
+          <div class="form-section-title">
+            <div class="section-icon">⚖️</div>
+            Shareholder Split
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-labels">
+              <div class="slider-person">
+                <div class="slider-dot dot-omlan"></div>
+                <span>Omlan</span>
+                <span class="slider-pct pct-omlan" id="pct-omlan">35%</span>
+              </div>
+              <div class="slider-person">
+                <span class="slider-pct pct-maliha" id="pct-maliha">65%</span>
+                <span>Maliha</span>
+                <div class="slider-dot dot-maliha"></div>
+              </div>
+            </div>
+            <input
+              type="range"
+              id="sh-slider"
+              class="sh-slider"
+              min="1" max="99" step="1"
+              value="35"
+              style="--val: 35%"
+              aria-label="Omlan's share percentage"
+            />
+          </div>
+          <div class="form-hint mt-10">Total always equals 100%. Drag to adjust each shareholder's portion of net profit.</div>
+        </div>
+      </div>
+
+      <!-- Currency -->
+      <div class="settings-section">
+        <div class="card">
+          <div class="form-section-title">
+            <div class="section-icon">💱</div>
+            Currency (USD → BDT)
+          </div>
+
+          <div class="form-group" id="setting-exchangeRateMode-group">
+            <label class="form-label" for="setting-exchangeRateMode">Rate Mode</label>
+            <select id="setting-exchangeRateMode" class="form-control">
+              <option value="auto">Auto (live API)</option>
+              <option value="manual">Manual Override</option>
+            </select>
+          </div>
+
+          <div id="manual-rate-wrap" style="display:none">
+            <div class="form-group">
+              <label class="form-label" for="setting-exchangeRate">Manual Rate (BDT per USD)</label>
+              <input type="number" id="setting-exchangeRate" class="form-control" min="1" step="0.5" value="110" />
+            </div>
+          </div>
+
+          <div class="rate-info">
+            <div class="rate-dot"></div>
+            <span id="rate-info-text">Fetching live rate…</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reset -->
+      <div class="settings-section">
+        <div class="card">
+          <div class="form-section-title" style="color:var(--red)">
+            <div class="section-icon" style="background:var(--red-dim)">⚠️</div>
+            Danger Zone
+          </div>
+          <p class="form-hint mb-14">Reset all settings to factory defaults. Your agents will be kept.</p>
+          <button id="reset-settings-btn" class="btn btn-danger">Reset Settings to Defaults</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─── REPORTS ─────────────────────────────────────────── -->
+    <section id="section-reports" class="tab-section">
+
+      <h1 class="page-title">Reports</h1>
+
+      <!-- Monthly Summary -->
+      <div class="summary-grid mb-14" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="summary-card sc-green">
+          <div class="sc-label">Monthly Profit</div>
+          <div class="sc-value" id="report-monthly-profit">$0.00</div>
+          <div class="sc-sub" id="report-rate-used">1 USD = ৳110</div>
+        </div>
+        <div class="summary-card sc-purple">
+          <div class="sc-label">Omlan / Month</div>
+          <div class="sc-value" id="report-omlan-monthly">$0.00</div>
+          <div class="sc-sub" id="report-omlan-m-bdt">৳0</div>
+        </div>
+        <div class="summary-card sc-gold">
+          <div class="sc-label">Maliha / Month</div>
+          <div class="sc-value" id="report-maliha-monthly">$0.00</div>
+          <div class="sc-sub" id="report-maliha-m-bdt">৳0</div>
+        </div>
+      </div>
+
+      <!-- Agent Breakdown Table -->
+      <div class="card mb-14">
+        <div class="card-header">
+          <div class="card-title">Weekly Agent Breakdown</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th class="text-center">Scenario</th>
+                <th class="text-right">Appts</th>
+                <th class="text-right">Hours</th>
+                <th class="text-right">Revenue (USD)</th>
+                <th class="text-right">Payout (BDT)</th>
+                <th class="text-right">Payout (USD)</th>
+                <th class="text-right">Profit/Wk</th>
+                <th class="text-right">Profit/Mo</th>
+              </tr>
+            </thead>
+            <tbody id="report-table-body">
+              <tr>
+                <td colspan="9" class="text-center" style="padding:30px;color:var(--text-2)">
+                  No agents — go to Agents tab to add your team
+                </td>
+              </tr>
+            </tbody>
+            <tfoot id="report-table-foot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Scenario Explainer -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">How Scenarios Work</div>
+        </div>
+        <div class="scenario-explainer">
+          <div class="scenario-row">
+            <div class="scenario-badge-sm sb-A">A</div>
+            <div>
+              <strong>Full Pay</strong> — Agent meets/exceeds <em>shareholder target</em>.<br>
+              Hamza pays: full hourly + appointment bonuses.<br>
+              Agent receives: full hourly + appointment bonuses.
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="scenario-row">
+            <div class="scenario-badge-sm sb-B">B</div>
+            <div>
+              <strong>Partial</strong> — Agent meets Hamza target but NOT shareholder target.<br>
+              Hamza pays: full hourly + bonuses (considers it a success).<br>
+              Agent receives: <em>penalised</em> hourly + appointment bonuses.
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="scenario-row">
+            <div class="scenario-badge-sm sb-C">C</div>
+            <div>
+              <strong>Penalty</strong> — Agent fails both targets.<br>
+              Hamza pays: <em>penalised</em> hourly + appointment bonuses for completed.<br>
+              Agent receives: <em>penalised</em> hourly + appointment bonuses for completed.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       BOTTOM NAVIGATION
+  ════════════════════════════════════════════════════════════ -->
+  <nav id="bottom-nav" role="navigation" aria-label="App navigation">
+    <div class="nav-brand">
+      <img src="https://res.cloudinary.com/dzpwky84t/image/upload/v1777938952/SummitEdgeGlobal_Logo_g6kybn.png" alt="SummitEdge Global" />
+    </div>
+    <button class="nav-btn active" data-tab="dashboard" aria-label="Dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span>Dashboard</span>
+    </button>
+
+    <button class="nav-btn" data-tab="agents" aria-label="Agents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <span>Agents</span>
+    </button>
+
+    <button class="nav-btn" data-tab="settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Settings</span>
+    </button>
+
+    <button class="nav-btn" data-tab="reports" aria-label="Reports">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="20" x2="18" y2="10"/>
+        <line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      <span>Reports</span>
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════════════════
+     AGENT MODAL (Add / Edit)
+════════════════════════════════════════════════════════════ -->
+<div id="agent-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-title">Add Agent</h2>
+
+    <form id="agent-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="field-name">Agent Name <span style="color:var(--red)">*</span></label>
+        <input type="text" id="field-name" class="form-control" placeholder="e.g. Ahmed Raza" autocomplete="off" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="field-appointments">Appointments This Week</label>
+          <input type="number" id="field-appointments" class="form-control" min="0" step="1" placeholder="0" />
+          <div class="form-hint">Completed appointments (not booked)</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-workHours">Work Hours/Week</label>
+          <input type="number" id="field-workHours" class="form-control" min="0" max="168" step="1" placeholder="Default: 45 hrs" />
+          <div class="form-hint">Leave blank to use global default</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="field-rateHour">Hourly Rate (BDT)</label>
+          <input type="number" id="field-rateHour" class="form-control" min="0" step="10" placeholder="Default: 150 BDT" />
+          <div class="form-hint">Override global default</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-rateAppt">Appointment Rate (BDT)</label>
+          <input type="number" id="field-rateAppt" class="form-control" min="0" step="50" placeholder="Default: 300 BDT" />
+          <div class="form-hint">Override global default</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="field-shTarget">Shareholder Target (appts/wk)</label>
+        <input type="number" id="field-shTarget" class="form-control" min="0" step="1" placeholder="Default: 8 appts" />
+        <div class="form-hint">Min appointments for this agent to get full pay. Leave blank for global default.</div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary btn-full">Save Agent</button>
+        <button type="button" class="btn btn-ghost" onclick="document.getElementById('agent-modal').classList.remove('open');document.body.style.overflow=''">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CONFIRM DIALOG
+════════════════════════════════════════════════════════════ -->
+<div id="confirm-overlay" role="alertdialog" aria-modal="true">
+  <div class="confirm-box">
+    <div class="confirm-title" id="confirm-title">Confirm</div>
+    <div class="confirm-msg"   id="confirm-msg"></div>
+    <div class="confirm-btns">
+      <button id="confirm-ok"     class="btn btn-danger btn-full">Confirm</button>
+      <button id="confirm-cancel" class="btn btn-ghost  btn-full">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     TOAST CONTAINER
+════════════════════════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Scripts — order matters: calculations → storage → currency → app -->
+<script src="/js/calculations.js"></script>
+<script src="/js/storage.js"></script>
+<script src="/js/currency.js"></script>
+<script src="/js/app.js"></script>
+
+</body>
+</html>

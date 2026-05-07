@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>SE Icon Generator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 40px; background: #0b0d18; color: #f0f2ff; }
+    canvas { border-radius: 20px; margin: 10px; cursor: pointer; }
+    h1 { margin-bottom: 6px; }
+    p  { color: #8b92b8; margin-bottom: 24px; font-size: 14px; }
+    .btn { display: inline-block; margin: 6px; padding: 10px 20px; background: #7c5cfc;
+           border-radius: 8px; cursor: pointer; font-weight: 700; border: none; color: #fff; }
+    .btn:hover { background: #6b4df0; }
+    .row { display: flex; flex-wrap: wrap; align-items: flex-end; }
+  </style>
+</head>
+<body>
+  <h1>SummitEdge Icon Generator</h1>
+  <p>Click a canvas to download as PNG, or use the buttons below. Use these PNGs if your device requires them for the home screen icon.</p>
+
+  <div class="row">
+    <div>
+      <div style="font-size:12px;color:#8b92b8;margin-bottom:4px;">192×192</div>
+      <canvas id="c192" width="192" height="192"></canvas>
+    </div>
+    <div>
+      <div style="font-size:12px;color:#8b92b8;margin-bottom:4px;">512×512</div>
+      <canvas id="c512" width="512" height="512"></canvas>
+    </div>
+    <div>
+      <div style="font-size:12px;color:#8b92b8;margin-bottom:4px;">180×180 (Apple)</div>
+      <canvas id="c180" width="180" height="180"></canvas>
+    </div>
+  </div>
+
+  <br>
+  <button class="btn" onclick="download('c192','icon-192.png')">Download 192×192</button>
+  <button class="btn" onclick="download('c512','icon-512.png')">Download 512×512</button>
+  <button class="btn" onclick="download('c180','apple-touch-icon.png')">Download Apple 180×180</button>
+
+  <script>
+    function drawIcon(canvas) {
+      const s   = canvas.width;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      const r = s * 0.19;
+      ctx.beginPath();
+      ctx.moveTo(r, 0); ctx.lineTo(s - r, 0); ctx.quadraticCurveTo(s, 0, s, r);
+      ctx.lineTo(s, s - r); ctx.quadraticCurveTo(s, s, s - r, s);
+      ctx.lineTo(r, s); ctx.quadraticCurveTo(0, s, 0, s - r);
+      ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fillStyle = '#0b0d18';
+      ctx.fill();
+
+      // Gradient overlay
+      const grad = ctx.createLinearGradient(0, 0, s, s);
+      grad.addColorStop(0, 'rgba(124,92,252,0.3)');
+      grad.addColorStop(1, 'rgba(11,13,24,0)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Bars
+      const bars = [
+        { x: 0.155, y: 0.645, w: 0.14, h: 0.23, color: '#f5a623', alpha: 0.7 },
+        { x: 0.335, y: 0.525, w: 0.14, h: 0.35, color: '#f5a623', alpha: 0.85 },
+        { x: 0.515, y: 0.39,  w: 0.14, h: 0.49, color: '#f5a623', alpha: 1 },
+        { x: 0.695, y: 0.25,  w: 0.14, h: 0.63, color: '#7c5cfc', alpha: 1 },
+      ];
+
+      bars.forEach(b => {
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+        const bx = b.x * s, by = b.y * s, bw = b.w * s, bh = b.h * s, br = bw * 0.13;
+        ctx.beginPath();
+        ctx.moveTo(bx + br, by); ctx.lineTo(bx + bw - br, by);
+        ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + br);
+        ctx.lineTo(bx + bw, by + bh - br);
+        ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - br, by + bh);
+        ctx.lineTo(bx + br, by + bh);
+        ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - br);
+        ctx.lineTo(bx, by + br);
+        ctx.quadraticCurveTo(bx, by, bx + br, by);
+        ctx.closePath();
+        ctx.fillStyle = b.color;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Trend line
+      ctx.save();
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      ctx.moveTo(0.225 * s, 0.61 * s);
+      ctx.lineTo(0.405 * s, 0.50 * s);
+      ctx.lineTo(0.585 * s, 0.37 * s);
+      ctx.lineTo(0.765 * s, 0.23 * s);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth   = s * 0.022;
+      ctx.lineCap     = 'round';
+      ctx.lineJoin    = 'round';
+      ctx.stroke();
+      ctx.restore();
+
+      // "SE" text
+      ctx.save();
+      ctx.font = `900 ${s * 0.14}px "Arial Black", Arial, sans-serif`;
+      ctx.fillStyle   = '#ffffff';
+      ctx.textAlign   = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('SE', s * 0.5, s * 0.06);
+      ctx.restore();
+    }
+
+    function download(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link   = document.createElement('a');
+      link.download = filename;
+      link.href     = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Draw all canvases on load
+    ['c192', 'c512', 'c180'].forEach(id => {
+      const c = document.getElementById(id);
+      drawIcon(c);
+      c.addEventListener('click', () => download(id, id.replace('c', 'icon-') + '.png'));
+    });
+  </script>
+</body>
+</html>
